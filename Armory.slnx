@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Armory.Api/Armory.Api.csproj" />
+  </Folder>
+</Solution>
