@@ -19,7 +19,9 @@ builder.Services.AddDbContext<ArmoryDbContext>(dbOptions =>
     dbOptions.UseNpgsql(dbConnectionString)
 );
 
+//register the services used by controllers
 builder.Services.AddScoped<RarityService>();
+builder.Services.AddScoped<CharacterClassService>();
 
 builder.Services.AddControllers()
     .ConfigureApiBehaviorOptions(apiOptions =>
