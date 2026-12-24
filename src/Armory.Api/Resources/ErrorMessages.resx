@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+    </resheader>
+
+    <data name="InternalServerError" xml:space="preserve">
+        <value>Ha ocurrido un error interno en el server</value>
+    </data>
+
+    <data name="NameAlreadyExists" xml:space="preserve">
+        <value>El nombre ya está en uso</value>
+    </data>
+
+    <data name="ResourceNotFound" xml:space="preserve">
+        <value>El recurso no existe</value>
+    </data>
+    <data name="InvalidValue" xml:space="preserve">
+        <value>El valor proporcionado no es válido</value>
+    </data>
+</root>

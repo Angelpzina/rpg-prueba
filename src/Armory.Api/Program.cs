@@ -1,6 +1,11 @@
 using Armory.Api.Data;
+using Armory.Api.DTOs;
+using Armory.Api.Middleware;
+using Armory.Api.Resources;
 using Armory.Api.Services;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,16 +15,40 @@ var dbConnectionString = builder.Configuration
         "Database connection string is missing."
     );
 
-builder.Services.AddDbContext<ArmoryDbContext>(options =>
-    options.UseNpgsql(dbConnectionString)
+builder.Services.AddDbContext<ArmoryDbContext>(dbOptions =>
+    dbOptions.UseNpgsql(dbConnectionString)
 );
 
 builder.Services.AddScoped<RarityService>();
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .ConfigureApiBehaviorOptions(apiOptions =>
+    {
+        apiOptions.InvalidModelStateResponseFactory = actionContext =>
+        {
+            var validationErrors = actionContext.ModelState
+                .Where(field => field.Value?.Errors.Count > 0)
+                .Select(field => new ApiError(
+                    string.IsNullOrEmpty(field.Key) || field.Key == "$"
+                        ? null
+                        : JsonNamingPolicy.CamelCase.ConvertName(
+                            field.Key.TrimStart('$', '.')
+                        ),
+                    ErrorMessages.Get("InvalidValue")
+                ))
+                .ToList();
+
+            return new UnprocessableEntityObjectResult(
+                new ErrorResponse(validationErrors)
+            );
+        };
+    });
+
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.UseMiddleware<ErrorHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
