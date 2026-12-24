@@ -27,4 +27,21 @@
     <data name="InvalidValue" xml:space="preserve">
         <value>El valor proporcionado no es válido</value>
     </data>
+    <!-- Shared validations for classes and weapons -->
+    <data name="NameRequired" xml:space="preserve">
+        <value>Introduce el nombre, por favor</value>
+    </data>
+
+    <data name="NameTooLong" xml:space="preserve">
+        <value>El nombre no puede ser mayor a los {0} caracteres</value>
+    </data>
+
+    <data name="DescriptionTooLong" xml:space="preserve">
+        <value>La descripción no puede ser mayor a los {0} caracteres</value>
+    </data>
+
+    <!-- Class deletion -->
+    <data name="ClassHasWeapons" xml:space="preserve">
+        <value>No es posible eliminar una clase que tiene aún armas asignadas</value>
+    </data>
 </root>
