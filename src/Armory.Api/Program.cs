@@ -47,6 +47,10 @@ builder.Services.AddControllers()
     });
 
 builder.Services.AddOpenApi();
+//new services used by our controllers
+builder.Services.AddScoped<RarityService>();
+builder.Services.AddScoped<CharacterClassService>();
+builder.Services.AddScoped<WeaponService>();
 
 var app = builder.Build();
 

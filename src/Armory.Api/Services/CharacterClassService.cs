@@ -5,6 +5,7 @@ using Armory.Api.Models;
 using Armory.Api.Resources;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
+using Armory.Api.Validators;
 
 namespace Armory.Api.Services;
 
@@ -132,14 +133,12 @@ public class CharacterClassService
     }
 
     private async Task ValidateClassAsync(
-        string className,
-        string? description,
-        int? classId = null
+    string className,
+    string? description,
+    int? classId = null
     )
     {
-        var validationErrors = new List<ApiError>();
-
-        //this is for use the limits defined in our DB
+        // Get the length limits from the EF model.
         var classModel = _dbContext.Model
             .FindEntityType(typeof(CharacterClass))!;
 
@@ -151,30 +150,21 @@ public class CharacterClassService
             .FindProperty(nameof(CharacterClass.Description))!
             .GetMaxLength()!.Value;
 
-        if (string.IsNullOrWhiteSpace(className))
+        var validationErrors = TextValidator.Validate(
+            className,
+            description,
+            maxNameLength,
+            maxDescriptionLength
+        );
+
+        // Only check for duplicates if the name is valid.
+        if (!validationErrors.Any(error => error.Field == "name"))
         {
-            validationErrors.Add(new ApiError(
-                "name",
-                ErrorMessages.Get("NameRequired")
-            ));
-        }
-        else if (className.Length > maxNameLength)
-        {
-            validationErrors.Add(new ApiError(
-                "name",
-                string.Format(
-                    ErrorMessages.Get("NameTooLong"),
-                    maxNameLength
-                )
-            ));
-        }
-        else
-        {
-            //PUT, exclude currently editing
             var nameExists = await _dbContext.CharacterClasses
                 .AnyAsync(characterClass =>
                     characterClass.Name == className &&
-                    (!classId.HasValue || characterClass.Id != classId.Value)
+                    (!classId.HasValue ||
+                        characterClass.Id != classId.Value)
                 );
 
             if (nameExists)
@@ -186,19 +176,6 @@ public class CharacterClassService
             }
         }
 
-        if (description is not null &&
-            description.Length > maxDescriptionLength)
-        {
-            validationErrors.Add(new ApiError(
-                "description",
-                string.Format(
-                    ErrorMessages.Get("DescriptionTooLong"),
-                    maxDescriptionLength
-                )
-            ));
-        }
-
-        //return validation errors in the same response
         if (validationErrors.Count > 0)
         {
             throw new ApiException(

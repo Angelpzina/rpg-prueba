@@ -44,4 +44,45 @@
     <data name="ClassHasWeapons" xml:space="preserve">
         <value>No es posible eliminar una clase que tiene aún armas asignadas</value>
     </data>
+    <!-- Weapon validations -->
+    <data name="PriceRequired" xml:space="preserve">
+        <value>El precio es obligatorio</value>
+    </data>
+
+    <data name="InvalidPriceDecimals" xml:space="preserve">
+        <value>El precio debe tener máximo 2 decimales</value>
+    </data>
+
+    <data name="PriceOutOfRange" xml:space="preserve">
+        <value>El precio debe estar entre {0:F2} y {1:F2} para la rareza {2}</value>
+    </data>
+
+    <data name="InvalidRarity" xml:space="preserve">
+        <value>La rareza seleccionada no existe</value>
+    </data>
+
+    <data name="ClassesRequired" xml:space="preserve">
+        <value>El arma debe tener al menos una clase</value>
+    </data>
+
+    <data name="InvalidClasses" xml:space="preserve">
+        <value>Una(s) clases no existen</value>
+    </data>
+
+    <data name="MaxClassesExceeded" xml:space="preserve">
+        <value>La rareza {0} permite máximo {1} {2}</value>
+    </data>
+
+    <data name="DuplicateClasses" xml:space="preserve">
+        <value>No se pueden repetir las clases</value>
+    </data>
+
+    <!-- Pagination -->
+    <data name="InvalidPage" xml:space="preserve">
+        <value>La página debe ser mayor o igual a 1</value>
+    </data>
+
+    <data name="InvalidPageSize" xml:space="preserve">
+        <value>El tamaño de página debe ser mayor o igual a 1</value>
+    </data>
 </root>
