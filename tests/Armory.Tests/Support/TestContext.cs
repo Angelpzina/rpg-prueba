@@ -13,6 +13,10 @@ public class TestContext
 
     public HttpResponseMessage? Response { get; set; }
 
+    public object? RequestBody { get; set; }
+
+    public int ResourceId { get; set; }
+
     public TestContext()
     {
         Client = Factory.CreateClient();
@@ -36,3 +40,4 @@ public class TestContext
             "The response body is empty.");
     }
 }
+
