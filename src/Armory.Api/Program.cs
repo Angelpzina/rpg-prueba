@@ -78,3 +78,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+//integration tests to start the API
+public partial class Program { }
