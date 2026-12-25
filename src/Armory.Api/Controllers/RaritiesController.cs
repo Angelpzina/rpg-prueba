@@ -6,6 +6,8 @@ namespace Armory.Api.Controllers;
 
 [ApiController]
 [Route("api/v1/rarities")]
+[Produces("application/json")]
+[ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status500InternalServerError)]
 public class RaritiesController : ControllerBase
 {
     private readonly RarityService _rarityService;
@@ -16,10 +18,11 @@ public class RaritiesController : ControllerBase
     }
 
     [HttpGet]
+    [ProducesResponseType(typeof(List<RarityResponse>), StatusCodes.Status200OK)]
     public async Task<ActionResult<List<RarityResponse>>> GetRaritiesAsync()
     {
-        var rarityList = await _rarityService.GetRaritiesAsync();
+        var rarities = await _rarityService.GetRaritiesAsync();
 
-        return Ok(rarityList);
+        return Ok(rarities);
     }
 }

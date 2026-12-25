@@ -1,4 +1,3 @@
-
 using Armory.Api.DTOs;
 using Armory.Api.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -7,6 +6,8 @@ namespace Armory.Api.Controllers;
 
 [ApiController]
 [Route("api/v1/weapons")]
+[Produces("application/json")]
+[ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status500InternalServerError)]
 public class WeaponsController : ControllerBase
 {
     private readonly WeaponService _weaponService;
@@ -16,36 +17,36 @@ public class WeaponsController : ControllerBase
         _weaponService = weaponService;
     }
 
-    //get active weapons can use filters and pagination
     [HttpGet]
-    public async Task<ActionResult<PagedResponse<WeaponResponse>>>
-        GetWeaponsAsync([FromQuery] WeaponQuery filters)
+    [ProducesResponseType(typeof(PagedResponse<WeaponResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<PagedResponse<WeaponResponse>>> GetWeaponsAsync(
+        [FromQuery] WeaponQuery filters)
     {
-        var weaponList = await _weaponService
-            .GetWeaponsAsync(filters);
+        var weapons = await _weaponService.GetWeaponsAsync(filters);
 
-        return Ok(weaponList);
+        return Ok(weapons);
     }
 
-    //get a specific active weapon by ID
     [HttpGet("{id:int}", Name = nameof(GetWeaponByIdAsync))]
-    public async Task<ActionResult<WeaponResponse>>
-        GetWeaponByIdAsync(int id)
+    [ProducesResponseType(typeof(WeaponResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<WeaponResponse>> GetWeaponByIdAsync(int id)
     {
-        var weapon = await _weaponService
-            .GetWeaponByIdAsync(id);
+        var weapon = await _weaponService.GetWeaponByIdAsync(id);
 
         return Ok(weapon);
     }
 
     [HttpPost]
-    public async Task<ActionResult<WeaponResponse>>
-        CreateWeaponAsync(WeaponRequest request)
+    [ProducesResponseType(typeof(WeaponResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<WeaponResponse>> CreateWeaponAsync(
+        WeaponRequest request)
     {
-        var weapon = await _weaponService
-            .CreateWeaponAsync(request);
+        var weapon = await _weaponService.CreateWeaponAsync(request);
 
-        //return 201 with the URL of the new weapon
+        //return the URL of the new weapon in the header
         return CreatedAtRoute(
             nameof(GetWeaponByIdAsync),
             new { id = weapon.Id },
@@ -54,21 +55,26 @@ public class WeaponsController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
-    public async Task<ActionResult<WeaponResponse>>
-        UpdateWeaponAsync(int id, WeaponRequest request)
+    [ProducesResponseType(typeof(WeaponResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status422UnprocessableEntity)]
+    public async Task<ActionResult<WeaponResponse>> UpdateWeaponAsync(
+        int id,
+        WeaponRequest request)
     {
-        var weapon = await _weaponService
-            .UpdateWeaponAsync(id, request);
+        var weapon = await _weaponService.UpdateWeaponAsync(id, request);
 
         return Ok(weapon);
     }
 
     [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ErrorResponse), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> DeleteWeaponAsync(int id)
     {
+        // the service handles the soft delete
         await _weaponService.DeleteWeaponAsync(id);
 
-        //nothing to return after deleting the weapon
         return NoContent();
     }
 }
