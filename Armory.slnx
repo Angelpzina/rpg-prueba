@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/Armory.Api/Armory.Api.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Armory.Tests/Armory.Tests.csproj" />
+  </Folder>
 </Solution>
