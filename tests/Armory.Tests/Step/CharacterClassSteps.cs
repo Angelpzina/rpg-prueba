@@ -197,4 +197,21 @@ public class CharacterClassSteps
             .SingleOrDefaultAsync(characterClass =>
                 characterClass.Name == className);
     }
+
+    [Given("existen las clases {string}, {string}, {string} y {string}")]
+    public async Task CreateFourClassesAsync(
+        string firstClass,
+        string secondClass,
+        string thirdClass,
+        string fourthClass)
+    {
+        await CreateClassesAsync(firstClass, secondClass);
+        await CreateClassesAsync(thirdClass, fourthClass);
+    }
+
+    [Then("la clase {string} debería seguir existiendo")]
+    public async Task CheckClassStillExistsAsync(string className)
+    {
+        await CheckClassExistsAsync(className);
+    }
 }
